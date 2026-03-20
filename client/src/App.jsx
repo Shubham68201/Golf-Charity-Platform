@@ -24,7 +24,7 @@ function App() {
   return (
     <div className="min-h-screen bg-base-100 flex flex-col font-sans">
       <Navbar />
-      <main className="flex-grow flex flex-col">
+      <main className="grow flex flex-col">
         <AppRoutes />
       </main>
       <Footer />
