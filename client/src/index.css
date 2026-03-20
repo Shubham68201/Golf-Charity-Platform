@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: golfcharity;
+}
+
+@plugin "daisyui/theme" {
+  name: "golfcharity";
+  default: true;
+  --color-primary: #1e2d5a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e6b520;
+  --color-secondary-content: #0a0e1a;
+  --color-accent: #4ade80;
+  --color-accent-content: #0a0e1a;
+  --color-neutral: #1e293b;
+  --color-neutral-content: #e2e8f0;
+  --color-base-100: #0a0e1a;
+  --color-base-200: #0f1629;
+  --color-base-300: #161f3d;
+  --color-base-content: #e2e8f0;
+  --color-info: #38bdf8;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+@theme {
+  --font-sans: 'Outfit', 'DM Sans', sans-serif;
+  
+  --color-navy-900: #0a0e1a;
+  --color-navy-800: #0f1629;
+  --color-navy-700: #161f3d;
+  --color-navy-600: #1e2d5a;
+  
+  --color-gold-400: #f5c842;
+  --color-gold-500: #e6b520;
+  --color-gold-600: #c99a0a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@utility gradient-gold {
+  @apply bg-gradient-to-r from-gold-500 to-amber-400;
+}
+@utility gradient-navy {
+  @apply bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700;
+}
+@utility glass-card {
+  @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+}
+@utility btn-gold {
+  @apply bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold border-none;
+}
+@utility stat-card {
+  @apply glass-card p-6 flex flex-col gap-2;
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-gold-400 to-amber-300 bg-clip-text text-transparent;
+}
+@utility animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-base-200; }
+::-webkit-scrollbar-thumb { @apply bg-primary rounded-full; }
+
+/* Number animations */
+.counter-animate {
+  transition: all 0.5s ease-out;
+}
